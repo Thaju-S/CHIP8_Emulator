@@ -1,2 +1,4 @@
 *.o
 *.exe
+*.ch8
+.vscode
