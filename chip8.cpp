@@ -49,7 +49,7 @@ int main() {
 
     srand(time(0));
 
-    std::ifstream ROM{"C:\\Users\\thaju\\OneDrive\\Documents\\Code\\CHIP-8\\bc_test.ch8", std::ios::binary};
+    std::ifstream ROM{"C:\\Users\\thaju\\OneDrive\\Documents\\Code\\CHIP-8\\ibm.ch8", std::ios::binary};
     // std::ifstream ROM{"..\\IBM Logo.ch8", std::ios::binary};
 
     if (!ROM) {
@@ -334,9 +334,9 @@ int main() {
                         break;
 
                     case 51:
-                        for (int i = 0; i < 2; i++) {
-                            memory[index_register + i] = variable_registers[nibbles[1]] % (int)pow(10, 2 - i);
-                        }
+                        memory[index_register] = variable_registers[nibbles[1]] / 100;
+                        memory[index_register + 1] = (variable_registers[nibbles[1]] % 100) / 10;
+                        memory[index_register + 2] = (variable_registers[nibbles[1]] % 100) % 10;
                         break;
 
                     case 85:
